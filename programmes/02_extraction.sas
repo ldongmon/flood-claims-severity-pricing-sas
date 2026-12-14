@@ -12,6 +12,7 @@
 %let mode_test   = 1;       /* 1 = 3 pages seulement (essai) ; 0 = toute la base   */
 
 options compress=yes;       /* compresse les tables sur le disque (quota ODA 5 Go) */
+options dlcreatedir;        /* crée le dossier de la bibliothèque s'il n'existe pas */
 
 libname nfip "&chemin/donnees";   /* bibliothèque permanente */
 
@@ -30,8 +31,8 @@ libname essai json fileref=essai;
 
 proc contents data=essai.nfipclaims varnum;
 run;
-/* Repérez le nom donné à numberOfFloorsInTheInsuredBuilding (34 caractères).
-   S'il diffère de numberOfFloorsInTheInsuredBuildi, corrigez-le à l'étape 3. */
+/* numberOfFloorsInTheInsuredBuilding (34 caractères) devient
+   numberOfFloorsInTheInsuredBuildi (32 caractères) : vérifié sur ODA le 14/12/2026. */
 
 /*----------------------------------------------------------------------
   ÉTAPE 2. Combien de sinistres, donc combien de pages ?
@@ -100,6 +101,10 @@ run;
       do i = 1 to dim(textes);
         if textes{i} = '.' then textes{i} = ' ';
       end;
+
+      /* Le motif est un code à 2 caractères : "97", mais aussi "01".
+         Si le moteur JSON l'a lu comme un nombre, "01" est devenu 1 : on remet le zéro. */
+      if lengthn(motif_non_paiement) = 1 then motif_non_paiement = cats('0', motif_non_paiement);
 
       /* Nombres */
       annee             = input(cats(yearOfLoss), ?? 8.);
