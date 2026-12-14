@@ -21,7 +21,7 @@ La base FEMA ne contient que des sinistres. Sans le fichier des polices (l'expos
 | Programme | Contenu |
 |---|---|
 | `programmes/01_premier_contact_api.sas` | Premier appel à l'API (100 sinistres) |
-| `programmes/02_extraction.sas` | Extraction complète *(à venir)* |
+| `programmes/02_extraction.sas` | Extraction complète par pages (macro, PROC APPEND) |
 | `programmes/03_nettoyage.sas` | Zéros, codes, indicateur de censure *(à venir)* |
 | `programmes/04_deflation.sas` | Inflation *(à venir)* |
 | `programmes/05_annees_cat.sas` | Événements catastrophe *(à venir)* |
